@@ -12,6 +12,20 @@ along the way and fixed rather than hidden — see
 [Honest findings](#honest-findings-not-hidden) below, and the full
 [`docs/`](docs/) folder for the complete, dated history.
 
+## Quick start
+
+After the one-time setup below, start the whole platform (backend +
+simulated traffic + dashboard) with one command:
+
+```bash
+./run.sh --replay
+```
+
+Then open `http://localhost:5173` and sign in (`admin` / `admin` by
+default). Ctrl+C stops everything it started. See
+[Run the platform](#run-the-platform-phases-3-6-7-8) for the real-traffic
+option and running pieces individually.
+
 ## Screenshots
 
 | Dashboard | Threats | Analytics |
@@ -181,8 +195,27 @@ it's a large public dataset). See `dataset/README.md` for where to get it.
 
 ## Run the platform (Phases 3, 6, 7, 8)
 
-Three processes, in separate terminals — pick **one** of the two traffic
-sources:
+**One command** (backend + frontend, optionally simulated traffic):
+
+```bash
+./run.sh              # backend + frontend only — sign in, no traffic yet
+./run.sh --replay      # same, plus a simulated CIC-IDS2017 traffic replay
+```
+
+Ctrl+C stops everything `run.sh` started (it tracks each process's own
+group, so the frontend's actual `vite`/node process stops too, not just
+its `npm` wrapper).
+
+Real packet capture needs `sudo` and an interactive password prompt, so
+it's never started from `run.sh` — run it yourself, in addition to
+`./run.sh` (no `--replay`), in a separate terminal:
+
+```bash
+sudo .venv/bin/python -m src.live_capture.sniffer --interface wlp2s0
+```
+See `docs/phase_8_report.md` for the honest accuracy caveat on live traffic.
+
+Or run each piece by hand, in separate terminals, if you'd rather:
 
 ```bash
 # 1. Backend API — serves the Phase 2 model, Phase 5 anomaly detector, Phase 6 agent
@@ -191,8 +224,7 @@ sources:
 # 2a. Simulated traffic — replays the CIC-IDS2017 dataset (no root needed)
 PYTHONPATH=. .venv/bin/python -m src.streaming.replayer
 
-# 2b. OR real traffic — captures your actual network (needs root; see
-#     docs/phase_8_report.md for the honest accuracy caveat on live traffic)
+# 2b. OR real traffic — captures your actual network (needs root)
 sudo .venv/bin/python -m src.live_capture.sniffer --interface wlp2s0
 
 # 3. Frontend dashboard
