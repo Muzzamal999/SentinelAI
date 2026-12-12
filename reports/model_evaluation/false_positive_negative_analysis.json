@@ -1,0 +1,43 @@
+{
+  "tp": 85154,
+  "fn": 22,
+  "fp": 488,
+  "tn": 414286,
+  "lowest_recall_classes": [
+    {
+      "class": "Web Attack XSS",
+      "precision": 0.47706422018348627,
+      "recall": 0.4,
+      "f1-score": 0.4351464435146444,
+      "support": 130.0
+    },
+    {
+      "class": "Web Attack SQL Injection",
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    {
+      "class": "Web Attack Brute Force",
+      "precision": 0.759493670886076,
+      "recall": 0.8163265306122449,
+      "f1-score": 0.7868852459016393,
+      "support": 294.0
+    },
+    {
+      "class": "Bot",
+      "precision": 0.6783216783216783,
+      "recall": 0.9923273657289002,
+      "f1-score": 0.8058151609553479,
+      "support": 391.0
+    },
+    {
+      "class": "DoS Slowhttptest",
+      "precision": 0.985781990521327,
+      "recall": 0.994263862332696,
+      "f1-score": 0.9900047596382675,
+      "support": 1046.0
+    }
+  ]
+}

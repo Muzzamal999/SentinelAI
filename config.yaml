@@ -1,0 +1,87 @@
+random_state: 42
+
+paths:
+  dataset_raw: "dataset/raw/CIC-IDS2017"
+  dataset_processed: "dataset/processed"
+  processed_filename: "cic_ids2017_processed.csv"
+  reports_figures: "reports/figures"
+  reports_dataset: "reports/dataset_report"
+  reports_model_eval: "reports/model_evaluation"
+  artifacts_models: "artifacts/models"
+  artifacts_encoders: "artifacts/encoders"
+  artifacts_scalers: "artifacts/scalers"
+  logs: "logs"
+
+data:
+  label_column: "Label"
+  chunksize: 100000
+  correlation_threshold: 0.95
+
+split:
+  test_size: 0.2
+  stratify: true
+
+# Cross-validation / hyperparameter search run on a stratified subsample of the
+# training set to keep runtime and memory bounded on a ~2.57M-row dataset.
+# The final chosen model is always re-fit on the FULL training set.
+tuning:
+  sample_size: 300000
+  cv_folds: 5
+  search_iterations: 15
+
+models:
+  logistic_regression:
+    max_iter: 1000
+  decision_tree:
+    max_depth: 20
+  random_forest:
+    n_estimators: 150
+    max_depth: 20
+    n_jobs: -1
+  xgboost:
+    n_estimators: 150
+    max_depth: 8
+    tree_method: "hist"
+
+# Phase 3 — backend API
+api:
+  host: "0.0.0.0"
+  port: 8000
+  db_path: "artifacts/sentinelai.db"
+
+# Phase 3 — simulated live-traffic replayer
+streaming:
+  replay_source: "dataset/processed/cic_ids2017_processed.csv"
+  sample_per_class: 20
+  rate_per_second: 5
+
+# Phase 8 — real packet capture (an alternative to the Phase 3 replayer)
+live_capture:
+  default_interface: "wlp2s0"
+  flow_timeout_seconds: 120 # CICFlowMeter convention — finalize an idle flow
+  activity_timeout_seconds: 1.0 # CICFlowMeter convention — active/idle burst split
+
+# Phase 5 — zero-day anomaly detector (autoencoder)
+anomaly:
+  hidden_dims: [32, 16, 8]
+  epochs: 30
+  batch_size: 256
+  learning_rate: 0.001
+  threshold_percentile: 99
+  # BENIGN rows are subsampled for training, same runtime/memory trade-off
+  # already used for CV/tuning in Phase 2 (config: tuning.sample_size) —
+  # 1.66M BENIGN rows is unnecessary for a 47-dim autoencoder to converge.
+  train_sample_size: 300000
+  artifacts_path: "artifacts/models"
+
+# Phase 7 — authentication
+auth:
+  token_expiry_minutes: 480 # 8 hours
+  jwt_algorithm: "HS256"
+
+# Phase 6 — agentic AI (LLM triage + incident reports)
+agent:
+  model: "claude-sonnet-5-5"
+  max_tokens: 1024
+  lookback_minutes: 60
+  top_shap_features: 8

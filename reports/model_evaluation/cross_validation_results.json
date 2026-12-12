@@ -1,0 +1,46 @@
+{
+  "logistic_regression": {
+    "scoring": "f1_macro",
+    "folds": 2,
+    "requested_folds": 5,
+    "scores": [
+      0.37897348514482393,
+      0.3806893427188618
+    ],
+    "mean": 0.37983141393184283,
+    "std": 0.00085792878701893
+  },
+  "decision_tree": {
+    "scoring": "f1_macro",
+    "folds": 2,
+    "requested_folds": 5,
+    "scores": [
+      0.7945185741013807,
+      0.7193988932658938
+    ],
+    "mean": 0.7569587336836372,
+    "std": 0.03755984041774346
+  },
+  "random_forest": {
+    "scoring": "f1_macro",
+    "folds": 2,
+    "requested_folds": 5,
+    "scores": [
+      0.7576424118046956,
+      0.6985555474485499
+    ],
+    "mean": 0.7280989796266227,
+    "std": 0.02954343217807287
+  },
+  "xgboost": {
+    "scoring": "f1_macro",
+    "folds": 2,
+    "requested_folds": 5,
+    "scores": [
+      0.7774173953888753,
+      NaN
+    ],
+    "mean": NaN,
+    "std": NaN
+  }
+}

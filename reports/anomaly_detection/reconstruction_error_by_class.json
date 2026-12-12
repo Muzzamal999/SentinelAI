@@ -1,0 +1,107 @@
+[
+  {
+    "label":"Web Attack XSS",
+    "n":130,
+    "mean_error":0.0210705698,
+    "median_error":0.0151266903,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"SSH-Patator",
+    "n":644,
+    "mean_error":0.0239983127,
+    "median_error":0.0249964688,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"FTP-Patator",
+    "n":1187,
+    "mean_error":0.0242368318,
+    "median_error":0.0297654886,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"Web Attack SQL Injection",
+    "n":4,
+    "mean_error":0.0253795553,
+    "median_error":0.009778196,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"Web Attack Brute Force",
+    "n":294,
+    "mean_error":0.0307137035,
+    "median_error":0.015673019,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"BENIGN",
+    "n":414774,
+    "mean_error":0.0389897041,
+    "median_error":0.0050666933,
+    "flagged_rate":0.0100006268
+  },
+  {
+    "label":"Bot",
+    "n":391,
+    "mean_error":0.0391402803,
+    "median_error":0.0230746176,
+    "flagged_rate":0.0127877238
+  },
+  {
+    "label":"PortScan",
+    "n":18164,
+    "mean_error":0.0448849611,
+    "median_error":0.035914354,
+    "flagged_rate":0.0
+  },
+  {
+    "label":"DoS GoldenEye",
+    "n":2057,
+    "mean_error":0.5187353492,
+    "median_error":0.2325489372,
+    "flagged_rate":0.2484200292
+  },
+  {
+    "label":"DoS Slowhttptest",
+    "n":1046,
+    "mean_error":0.5268907547,
+    "median_error":0.316675663,
+    "flagged_rate":0.3126195029
+  },
+  {
+    "label":"DDoS",
+    "n":25603,
+    "mean_error":0.682207346,
+    "median_error":0.3549574316,
+    "flagged_rate":0.4395578643
+  },
+  {
+    "label":"DoS slowloris",
+    "n":1077,
+    "mean_error":0.7366439104,
+    "median_error":0.7578779459,
+    "flagged_rate":0.5868152275
+  },
+  {
+    "label":"DoS Hulk",
+    "n":34570,
+    "mean_error":1.361333251,
+    "median_error":1.1546419859,
+    "flagged_rate":0.8312409604
+  },
+  {
+    "label":"Heartbleed",
+    "n":2,
+    "mean_error":2.0448739529,
+    "median_error":2.0448739529,
+    "flagged_rate":1.0
+  },
+  {
+    "label":"Infiltration",
+    "n":7,
+    "mean_error":86.8375091553,
+    "median_error":15.7712306976,
+    "flagged_rate":0.5714285714
+  }
+]

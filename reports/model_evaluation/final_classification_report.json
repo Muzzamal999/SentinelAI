@@ -1,0 +1,105 @@
+{
+  "BENIGN": {
+    "precision": 0.9999468994081697,
+    "recall": 0.9988234556650127,
+    "f1-score": 0.999384861811015,
+    "support": 414774.0
+  },
+  "Bot": {
+    "precision": 0.6783216783216783,
+    "recall": 0.9923273657289002,
+    "f1-score": 0.8058151609553479,
+    "support": 391.0
+  },
+  "DDoS": {
+    "precision": 0.9994534452469256,
+    "recall": 0.9999218841542007,
+    "f1-score": 0.999687609824671,
+    "support": 25603.0
+  },
+  "DoS GoldenEye": {
+    "precision": 0.9818529130850048,
+    "recall": 0.9995138551288284,
+    "f1-score": 0.9906046735726332,
+    "support": 2057.0
+  },
+  "DoS Hulk": {
+    "precision": 0.998092485549133,
+    "recall": 0.9989586346543246,
+    "f1-score": 0.9985253722712158,
+    "support": 34570.0
+  },
+  "DoS Slowhttptest": {
+    "precision": 0.985781990521327,
+    "recall": 0.994263862332696,
+    "f1-score": 0.9900047596382675,
+    "support": 1046.0
+  },
+  "DoS slowloris": {
+    "precision": 0.9907749077490775,
+    "recall": 0.9972144846796658,
+    "f1-score": 0.993984266543267,
+    "support": 1077.0
+  },
+  "FTP-Patator": {
+    "precision": 0.9983179142136249,
+    "recall": 1.0,
+    "f1-score": 0.9991582491582491,
+    "support": 1187.0
+  },
+  "Heartbleed": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2.0
+  },
+  "Infiltration": {
+    "precision": 0.7777777777777778,
+    "recall": 1.0,
+    "f1-score": 0.875,
+    "support": 7.0
+  },
+  "PortScan": {
+    "precision": 0.9892637200937381,
+    "recall": 0.9993393525655142,
+    "f1-score": 0.9942760112836524,
+    "support": 18164.0
+  },
+  "SSH-Patator": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 644.0
+  },
+  "Web Attack Brute Force": {
+    "precision": 0.759493670886076,
+    "recall": 0.8163265306122449,
+    "f1-score": 0.7868852459016393,
+    "support": 294.0
+  },
+  "Web Attack SQL Injection": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1-score": 0.75,
+    "support": 4.0
+  },
+  "Web Attack XSS": {
+    "precision": 0.47706422018348627,
+    "recall": 0.4,
+    "f1-score": 0.4351464435146444,
+    "support": 130.0
+  },
+  "accuracy": 0.9986318631863186,
+  "macro avg": {
+    "precision": 0.8924094415357348,
+    "recall": 0.9297792950347591,
+    "f1-score": 0.9078981769649735,
+    "support": 499950.0
+  },
+  "weighted avg": {
+    "precision": 0.9987436149687939,
+    "recall": 0.9986318631863186,
+    "f1-score": 0.9986613918438626,
+    "support": 499950.0
+  }
+}

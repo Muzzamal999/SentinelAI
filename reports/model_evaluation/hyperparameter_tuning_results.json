@@ -1,0 +1,21 @@
+{
+  "random_forest": {
+    "best_params": {
+      "n_estimators": 150,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_depth": null
+    },
+    "best_score": 0.7344835679562511
+  },
+  "xgboost": {
+    "best_params": {
+      "subsample": 0.7,
+      "n_estimators": 200,
+      "max_depth": 10,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8
+    },
+    "best_score": NaN
+  }
+}

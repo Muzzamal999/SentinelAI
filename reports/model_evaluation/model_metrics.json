@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "accuracy": 0.8296309630963097,
+    "precision_weighted": 0.6882875349281103,
+    "recall_weighted": 0.8296309630963097,
+    "f1_weighted": 0.7523785384166344,
+    "f1_macro": 0.06045889251839899,
+    "recall_macro": 0.06666666666666667,
+    "attack_recall": 0.0,
+    "train_time_s": 0.27,
+    "predict_time_s": 0.001
+  },
+  "logistic_regression": {
+    "accuracy": 0.8303190319031903,
+    "precision_weighted": 0.9633707895079928,
+    "recall_weighted": 0.8303190319031903,
+    "f1_weighted": 0.8834706199633945,
+    "f1_macro": 0.43700733522109236,
+    "recall_macro": 0.9102126488185666,
+    "attack_recall": 0.9994482013712783,
+    "train_time_s": 1446.698,
+    "predict_time_s": 0.087
+  },
+  "decision_tree": {
+    "accuracy": 0.9971777177717772,
+    "precision_weighted": 0.9983296185417749,
+    "recall_weighted": 0.9971777177717772,
+    "f1_weighted": 0.9976116845311414,
+    "f1_macro": 0.887708127483652,
+    "recall_macro": 0.9331373129140136,
+    "attack_recall": 0.9990138067061144,
+    "train_time_s": 63.618,
+    "predict_time_s": 0.08
+  },
+  "random_forest": {
+    "accuracy": 0.9945434543454346,
+    "precision_weighted": 0.9978202308812261,
+    "recall_weighted": 0.9945434543454346,
+    "f1_weighted": 0.9959216175542032,
+    "f1_macro": 0.8440737385830358,
+    "recall_macro": 0.92882715189124,
+    "attack_recall": 0.999624307316615,
+    "train_time_s": 240.321,
+    "predict_time_s": 4.59
+  },
+  "xgboost": {
+    "accuracy": 0.9986318631863186,
+    "precision_weighted": 0.9987436149687939,
+    "recall_weighted": 0.9986318631863186,
+    "f1_weighted": 0.9986613918438626,
+    "f1_macro": 0.9078981769649735,
+    "recall_macro": 0.9297792950347591,
+    "attack_recall": 0.9997417112801729,
+    "train_time_s": 456.647,
+    "predict_time_s": 9.543
+  },
+  "random_forest_tuned": {
+    "accuracy": 0.9976057605760577,
+    "precision_weighted": 0.9983476083534718,
+    "recall_weighted": 0.9976057605760577,
+    "f1_weighted": 0.9978737080150484,
+    "f1_macro": 0.8777345320470202,
+    "recall_macro": 0.9263721458732714,
+    "attack_recall": 0.9995656053348361,
+    "train_time_s": 246.058
+  },
+  "xgboost_tuned": {
+    "accuracy": 0.9985618561856185,
+    "precision_weighted": 0.9987184046726021,
+    "recall_weighted": 0.9985618561856185,
+    "f1_weighted": 0.9986082459875019,
+    "f1_macro": 0.8707941884226105,
+    "recall_macro": 0.9338494065388422,
+    "attack_recall": 0.9998238940546633,
+    "train_time_s": 623.892
+  }
+}

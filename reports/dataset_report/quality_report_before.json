@@ -1,0 +1,236 @@
+{
+  "shape": {
+    "rows": 2574264,
+    "columns": 80
+  },
+  "missing_values": {
+    "Flow Bytes/s": 1624,
+    "Flow Packets/s": 1624
+  },
+  "infinite_values": {},
+  "duplicate_rows": 0,
+  "constant_columns": [
+    "Bwd PSH Flags",
+    "Bwd URG Flags",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate"
+  ],
+  "highly_correlated_pairs": [
+    [
+      "Total Backward Packets",
+      "Total Fwd Packets",
+      0.9991
+    ],
+    [
+      "Total Length of Bwd Packets",
+      "Total Fwd Packets",
+      0.997
+    ],
+    [
+      "Total Length of Bwd Packets",
+      "Total Backward Packets",
+      0.9944
+    ],
+    [
+      "Fwd Packet Length Std",
+      "Fwd Packet Length Max",
+      0.9686
+    ],
+    [
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      0.9583
+    ],
+    [
+      "Bwd Packet Length Std",
+      "Bwd Packet Length Max",
+      0.9826
+    ],
+    [
+      "Fwd IAT Total",
+      "Flow Duration",
+      0.9985
+    ],
+    [
+      "Fwd IAT Max",
+      "Flow IAT Max",
+      0.9981
+    ],
+    [
+      "Fwd Packets/s",
+      "Flow Packets/s",
+      0.9801
+    ],
+    [
+      "Packet Length Std",
+      "Max Packet Length",
+      0.9841
+    ],
+    [
+      "SYN Flag Count",
+      "Fwd PSH Flags",
+      1.0
+    ],
+    [
+      "CWE Flag Count",
+      "Fwd URG Flags",
+      1.0
+    ],
+    [
+      "ECE Flag Count",
+      "RST Flag Count",
+      0.9978
+    ],
+    [
+      "Average Packet Size",
+      "Packet Length Mean",
+      0.9978
+    ],
+    [
+      "Avg Fwd Segment Size",
+      "Fwd Packet Length Mean",
+      1.0
+    ],
+    [
+      "Avg Bwd Segment Size",
+      "Bwd Packet Length Max",
+      0.9583
+    ],
+    [
+      "Avg Bwd Segment Size",
+      "Bwd Packet Length Mean",
+      1.0
+    ],
+    [
+      "Fwd Header Length.1",
+      "Fwd Header Length",
+      1.0
+    ],
+    [
+      "Subflow Fwd Packets",
+      "Total Fwd Packets",
+      1.0
+    ],
+    [
+      "Subflow Fwd Packets",
+      "Total Backward Packets",
+      0.9991
+    ],
+    [
+      "Subflow Fwd Packets",
+      "Total Length of Bwd Packets",
+      0.997
+    ],
+    [
+      "Subflow Fwd Bytes",
+      "Total Length of Fwd Packets",
+      1.0
+    ],
+    [
+      "Subflow Bwd Packets",
+      "Total Fwd Packets",
+      0.9991
+    ],
+    [
+      "Subflow Bwd Packets",
+      "Total Backward Packets",
+      1.0
+    ],
+    [
+      "Subflow Bwd Packets",
+      "Total Length of Bwd Packets",
+      0.9944
+    ],
+    [
+      "Subflow Bwd Packets",
+      "Subflow Fwd Packets",
+      0.9991
+    ],
+    [
+      "Subflow Bwd Bytes",
+      "Total Fwd Packets",
+      0.997
+    ],
+    [
+      "Subflow Bwd Bytes",
+      "Total Backward Packets",
+      0.9944
+    ],
+    [
+      "Subflow Bwd Bytes",
+      "Total Length of Bwd Packets",
+      1.0
+    ],
+    [
+      "Subflow Bwd Bytes",
+      "Subflow Fwd Packets",
+      0.997
+    ],
+    [
+      "Subflow Bwd Bytes",
+      "Subflow Bwd Packets",
+      0.9944
+    ],
+    [
+      "Idle Mean",
+      "Flow IAT Max",
+      0.9799
+    ],
+    [
+      "Idle Mean",
+      "Fwd IAT Max",
+      0.9783
+    ],
+    [
+      "Idle Max",
+      "Flow IAT Max",
+      0.9895
+    ],
+    [
+      "Idle Max",
+      "Fwd IAT Max",
+      0.9887
+    ],
+    [
+      "Idle Max",
+      "Idle Mean",
+      0.9903
+    ],
+    [
+      "Idle Min",
+      "Flow IAT Max",
+      0.9514
+    ],
+    [
+      "Idle Min",
+      "Idle Mean",
+      0.9901
+    ],
+    [
+      "Idle Min",
+      "Idle Max",
+      0.9614
+    ]
+  ],
+  "class_distribution": {
+    "BENIGN": 2148386,
+    "DoS Hulk": 172849,
+    "DDoS": 128016,
+    "PortScan": 90819,
+    "DoS GoldenEye": 10286,
+    "FTP-Patator": 5933,
+    "DoS slowloris": 5385,
+    "DoS Slowhttptest": 5228,
+    "SSH-Patator": 3219,
+    "Bot": 1953,
+    "Web Attack Brute Force": 1470,
+    "Web Attack XSS": 652,
+    "Infiltration": 36,
+    "Web Attack SQL Injection": 21,
+    "Heartbleed": 11
+  }
+}
