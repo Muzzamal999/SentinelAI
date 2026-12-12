@@ -23,3 +23,7 @@ frontend/node_modules/
 frontend/dist/
 
 .DS_Store
+
+# Phase 9 — dedicated capability-scoped Python binary for auto-start live
+# capture (see scripts/setup_live_capture.sh). Machine-specific, never commit.
+tools/

@@ -7,9 +7,10 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api import capture_manager
 from src.api.db.models import Base  # noqa: F401 — import registers tables on Base.metadata
 from src.api.db.session import engine
-from src.api.routers import alerts, auth, explain, flows, reports, system
+from src.api.routers import alerts, auth, capture, explain, flows, reports, system
 from src.api.security import get_current_user
 
 
@@ -17,6 +18,9 @@ from src.api.security import get_current_user
 async def _lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     yield
+    # Don't leave an orphaned capture subprocess running after the backend
+    # that's supposed to own it has stopped.
+    capture_manager.stop_capture()
 
 
 def create_app() -> FastAPI:
@@ -43,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(alerts.router, dependencies=protected)
     app.include_router(explain.router, dependencies=protected)
     app.include_router(reports.router, dependencies=protected)
+    app.include_router(capture.router, dependencies=protected)
 
     return app
 

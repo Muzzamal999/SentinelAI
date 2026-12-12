@@ -5,7 +5,9 @@ model classifies network traffic as benign or one of 14 attack types, a
 deep-learning anomaly detector catches traffic that looks like neither, an
 LLM agent drafts incident reports, and a live dashboard (behind a real
 login) ties it all together — fed either by a simulated replay of a public
-dataset or by **real packets captured from an actual network interface**.
+dataset or by **real packets captured from an actual network interface**,
+auto-started the moment the admin logs in (no root for the backend itself
+— see `docs/phase_9_report.md`).
 
 Every phase of this project is documented, including the mistakes found
 along the way and fixed rather than hidden — see
@@ -193,7 +195,7 @@ Or open them in Jupyter Lab/Notebook and run top to bottom:
 Note: the raw CIC-IDS2017 CSVs aren't bundled in this repo (gitignored —
 it's a large public dataset). See `dataset/README.md` for where to get it.
 
-## Run the platform (Phases 3, 6, 7, 8)
+## Run the platform (Phases 3, 6, 7, 8, 9)
 
 **One command** (backend + frontend, optionally simulated traffic):
 
@@ -206,14 +208,28 @@ Ctrl+C stops everything `run.sh` started (it tracks each process's own
 group, so the frontend's actual `vite`/node process stops too, not just
 its `npm` wrapper).
 
-Real packet capture needs `sudo` and an interactive password prompt, so
-it's never started from `run.sh` — run it yourself, in addition to
-`./run.sh` (no `--replay`), in a separate terminal:
+**Real traffic auto-starts on login** (Phase 9) once you've run the
+one-time capability setup — no manual `sudo` command needed after that:
+
+```bash
+./scripts/setup_live_capture.sh   # once; asks for your sudo password
+```
+
+This grants raw-socket capture to **one dedicated Python binary** used
+only for `src/live_capture/sniffer.py` — not your system Python, not the
+backend itself, which keeps running unprivileged. See
+`docs/phase_9_report.md` for exactly what this does and why, and
+`docs/phase_8_report.md` for the honest accuracy caveat on live traffic.
+Without this setup step, login still works fine — the dashboard just
+tells you capture didn't auto-start, and everything else (simulated
+traffic, the rest of the UI) is unaffected.
+
+You can also start/stop capture manually any time from the Settings view,
+or run it directly yourself instead of via auto-start:
 
 ```bash
 sudo .venv/bin/python -m src.live_capture.sniffer --interface wlp2s0
 ```
-See `docs/phase_8_report.md` for the honest accuracy caveat on live traffic.
 
 Or run each piece by hand, in separate terminals, if you'd rather:
 
@@ -242,12 +258,13 @@ and sign in. The API itself is browsable at `http://localhost:8000/docs`
 .venv/bin/python -m pytest -v
 ```
 
-69 tests across data loading, preprocessing, models, the API (including
-`/stats`, `/flows`, `/model/evaluation`, `/reports`), auth, SHAP
-explainability, the anomaly detector, the agent (mocked LLM client — no
-`ANTHROPIC_API_KEY` needed), and live-capture feature extraction (pure
+77 tests across data loading, preprocessing, models, the API (including
+`/stats`, `/flows`, `/model/evaluation`, `/reports`, `/capture`), auth,
+SHAP explainability, the anomaly detector, the agent (mocked LLM client —
+no `ANTHROPIC_API_KEY` needed), live-capture feature extraction (pure
 logic, hand-constructed packet sequences — no root or real traffic
-needed).
+needed), and the auto-start-on-login capture manager (no real subprocess
+spawned in tests).
 
 ## Honest findings — not hidden
 
@@ -275,21 +292,23 @@ surfaced during development:
   is reported as a known limitation, not silently patched.
 
 Full detail on each: `docs/phase_2_report.md`, `docs/phase_5_report.md`,
-`docs/phase_8_report.md`.
+`docs/phase_8_report.md`. `docs/phase_9_report.md` documents the
+capability-scoping decision behind auto-starting capture on login without
+running the backend as root.
 
 ## Documentation
 
 - [`docs/project_overview.md`](docs/project_overview.md) — architecture, scope, non-goals
 - [`docs/system_specification.md`](docs/system_specification.md) — full Phase 3+ design spec
-- `docs/phase_1_report.md` … `docs/phase_8_report.md` — what each phase actually produced
+- `docs/phase_1_report.md` … `docs/phase_9_report.md` — what each phase actually produced
 - [`dataset/README.md`](dataset/README.md) — about the CIC-IDS2017 dataset
 
 ## Config
 
 All paths, the random seed, train/test split ratio, model/CV/tuning
-settings, and the Phase 3–8 API/streaming/anomaly/agent/auth/live-capture
-settings live in `config.yaml` — nothing is hardcoded in notebooks or
-`src/`.
+settings, and the Phase 3–9
+API/streaming/anomaly/agent/auth/live-capture/auto-start settings live in
+`config.yaml` — nothing is hardcoded in notebooks or `src/`.
 
 ## Scope and non-goals
 

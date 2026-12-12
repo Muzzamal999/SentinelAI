@@ -9,12 +9,12 @@ prediction with SHAP, drafts analyst-ready incident reports with an LLM
 agent, and serves all of it through an API and a live dashboard.
 
 This document covers the project as a whole; see `phase_1_report.md`
-through `phase_8_report.md` for what each phase actually produced, and
+through `phase_9_report.md` for what each phase actually produced, and
 `system_specification.md` for the full Phase 3+ design.
 
 ## Scope (current)
 
-All eight phases are implemented:
+All nine phases are implemented:
 
 | Phase | What it is | Report |
 |---|---|---|
@@ -26,16 +26,18 @@ All eight phases are implemented:
 | 6 | Agentic AI — LLM alert triage & incident reports | `phase_6_report.md` |
 | 7 | Frontend dashboard (behind a real login) | `phase_7_report.md` |
 | 8 | Live packet capture — real traffic, not replayed | `phase_8_report.md` |
+| 9 | Auto-start live capture on login, without a privileged backend | `phase_9_report.md` |
 
 **Deliberate non-goals** (confirmed with the user before building, not
 oversights): autonomous response actions (the agent drafts reports, it
 doesn't block IPs or touch any real infrastructure); multi-tenant auth
 (Phase 7's login is single-admin, not a user-management system);
 Docker/Postgres, cloud deployment (single-analyst, local-machine tool,
-matching the 4-core/14GB profile this was built against). Real packet
-capture was a non-goal through Phase 7 — the user asked for it directly,
-so Phase 8 adds it; see its report for the honest accuracy caveat that
-came with doing so.
+matching the 4-core/14GB profile this was built against); running the
+backend as root (Phase 9's capability-scoped binary exists specifically to
+avoid this). Real packet capture was a non-goal through Phase 7 — the
+user asked for it directly, so Phase 8 adds it; see its report for the
+honest accuracy caveat that came with doing so.
 
 ## Architecture
 
@@ -56,11 +58,15 @@ src/
   agent/          Anthropic client, prompts, triage/caching logic       (Phase 6)
   live_capture/   real packet capture, flow reconstruction, feature
                   extraction (scapy)                                   (Phase 8)
+  api/capture_manager.py  subprocess lifecycle for auto-started capture  (Phase 9)
   utils/          config loading, logging, reproducibility, shared API auth client
 artifacts/      trained models, label encoder, scaler, autoencoder (joblib/.pt)
 reports/        figures (PNG) + JSON/markdown reports from every phase
-tests/          pytest unit tests — one file per src/ area, 69 tests total
+tests/          pytest unit tests — one file per src/ area, 77 tests total
 frontend/       React + TypeScript + Tailwind dashboard, 5 views + login (Phase 7)
+scripts/        one-time setup (scripts/setup_live_capture.sh, Phase 9)
+tools/          gitignored — the capability-scoped Python binary that script creates
+run.sh          start the whole platform with one command
 ```
 
 Design choice, carried through every phase: notebooks/scripts orchestrate
@@ -70,13 +76,13 @@ modules — no business logic lives in route handlers. Config (paths, random
 seed, split ratios, model/anomaly/agent hyperparameters) lives in
 `config.yaml`, not hardcoded.
 
-## Runtime components (Phases 3–8)
+## Runtime components (Phases 3–9)
 
 ```
 src/streaming/replayer.py  --POST--\
-src/live_capture/sniffer.py --POST-->  FastAPI (src/api/, login-protected)  --> SQLite
-  (simulated)      (real, needs root)        |        |
-                                        XGBoost    autoencoder (src/anomaly/)
+capture_manager-launched sniffer ---->  FastAPI (src/api/, login-protected)  --> SQLite
+  (simulated)      (real, auto-started        |        |
+                    on login, Phase 9)   XGBoost    autoencoder (src/anomaly/)
                                          (Ph.2)         |
                                               \________/
                                                    |
@@ -87,13 +93,15 @@ src/live_capture/sniffer.py --POST-->  FastAPI (src/api/, login-protected)  --> 
                                        frontend/ (polls the API, login screen, Phase 7)
 ```
 
-Running it locally (pick one traffic source):
+Easiest: `./run.sh --replay`, then log in — real capture auto-starts too
+if `scripts/setup_live_capture.sh` has been run once. Or by hand (pick one
+traffic source):
 
 ```bash
 .venv/bin/uvicorn src.api.main:app --host 127.0.0.1 --port 8000     # backend
 PYTHONPATH=. .venv/bin/python -m src.streaming.replayer             # simulated traffic
 # — or —
-sudo .venv/bin/python -m src.live_capture.sniffer --interface wlp2s0 # real traffic
+sudo .venv/bin/python -m src.live_capture.sniffer --interface wlp2s0 # real traffic, manual
 cd frontend && npm run dev                                           # dashboard (sign in)
 ```
 

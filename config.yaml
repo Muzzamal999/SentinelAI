@@ -60,6 +60,12 @@ live_capture:
   default_interface: "wlp2s0"
   flow_timeout_seconds: 120 # CICFlowMeter convention — finalize an idle flow
   activity_timeout_seconds: 1.0 # CICFlowMeter convention — active/idle burst split
+  # Phase 9 — auto-start capture when the admin logs in, using the
+  # capability-scoped binary from scripts/setup_live_capture.sh (falls
+  # back to a clear "not set up" status if that binary doesn't exist yet —
+  # login itself still succeeds either way).
+  auto_start_on_login: true
+  capture_binary: "tools/sentinelai-capture-python"
 
 # Phase 5 — zero-day anomaly detector (autoencoder)
 anomaly:

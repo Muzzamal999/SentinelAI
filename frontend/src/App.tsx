@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   AuthError,
   clearToken,
+  getCaptureStatus,
   getCurrentUser,
   getModelEvaluation,
   getModelInfo,
@@ -9,7 +10,10 @@ import {
   getToken,
   listAlerts,
   listFlows,
+  type CaptureStatus,
+  type LoginResult,
 } from './api'
+import CaptureNotice from './components/shell/CaptureNotice'
 import FullDetailsModal from './components/shell/FullDetailsModal'
 import SidebarNav, { type ViewId } from './components/shell/SidebarNav'
 import type { Alert, FlowSummary, ModelEvaluationOut, ModelInfoOut, StatsOut } from './types'
@@ -37,6 +41,9 @@ function App() {
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null)
   const [modalAlert, setModalAlert] = useState<Alert | null>(null)
 
+  const [captureNotice, setCaptureNotice] = useState<LoginResult | null>(null)
+  const [captureStatus, setCaptureStatus] = useState<CaptureStatus | null>(null)
+
   // On load, if a token is already stored, validate it rather than assuming
   // it's still good (it may have expired or the backend may have restarted
   // with a fresh random secret key — see src/api/security.py).
@@ -63,11 +70,12 @@ function App() {
 
     async function poll() {
       try {
-        const [a, f, s] = await Promise.all([listAlerts(300), listFlows(800), getStats()])
+        const [a, f, s, c] = await Promise.all([listAlerts(300), listFlows(800), getStats(), getCaptureStatus()])
         if (!cancelled) {
           setAlerts(a)
           setFlows(f)
           setStats(s)
+          setCaptureStatus(c)
           setConnected(true)
         }
       } catch (err) {
@@ -100,49 +108,73 @@ function App() {
   }
 
   if (!username) {
-    return <LoginView onSuccess={setUsername} />
+    return (
+      <LoginView
+        onSuccess={(name, capture) => {
+          setUsername(name)
+          setCaptureNotice(capture)
+        }}
+      />
+    )
   }
 
   return (
-    <div className="flex h-screen">
-      <SidebarNav active={view} onChange={setView} connected={connected} username={username} onLogout={handleLogout} />
+    <div className="flex h-screen flex-col">
+      {captureNotice && (
+        <CaptureNotice
+          success={captureNotice.captureAutoStarted}
+          message={captureNotice.captureMessage ?? ''}
+          onDismiss={() => setCaptureNotice(null)}
+        />
+      )}
+      <div className="flex min-h-0 flex-1">
+        <SidebarNav active={view} onChange={setView} connected={connected} username={username} onLogout={handleLogout} />
 
-      <main className="h-screen flex-1 overflow-y-auto p-4 pl-0">
-        {view === 'dashboard' && (
-          <DashboardView
-            alerts={alerts}
-            flows={flows}
-            stats={stats}
-            modelInfo={modelInfo}
-            connected={connected}
-            onViewThreat={goToThreat}
-          />
-        )}
-        {view === 'threats' && (
-          <ThreatsView
-            alerts={alerts}
-            flows={flows}
-            stats={stats}
-            modelInfo={modelInfo}
-            connected={connected}
-            selectedAlert={selectedAlert}
-            onSelectAlert={setSelectedAlert}
-            onOpenFullDetails={setModalAlert}
-          />
-        )}
-        {view === 'analytics' && (
-          <AnalyticsView
-            alerts={alerts}
-            flows={flows}
-            stats={stats}
-            modelInfo={modelInfo}
-            evaluation={evaluation}
-            connected={connected}
-          />
-        )}
-        {view === 'reports' && <ReportsView connected={connected} />}
-        {view === 'settings' && <SettingsView modelInfo={modelInfo} stats={stats} connected={connected} />}
-      </main>
+        <main className="h-full flex-1 overflow-y-auto p-4 pl-0">
+          {view === 'dashboard' && (
+            <DashboardView
+              alerts={alerts}
+              flows={flows}
+              stats={stats}
+              modelInfo={modelInfo}
+              connected={connected}
+              onViewThreat={goToThreat}
+            />
+          )}
+          {view === 'threats' && (
+            <ThreatsView
+              alerts={alerts}
+              flows={flows}
+              stats={stats}
+              modelInfo={modelInfo}
+              connected={connected}
+              selectedAlert={selectedAlert}
+              onSelectAlert={setSelectedAlert}
+              onOpenFullDetails={setModalAlert}
+            />
+          )}
+          {view === 'analytics' && (
+            <AnalyticsView
+              alerts={alerts}
+              flows={flows}
+              stats={stats}
+              modelInfo={modelInfo}
+              evaluation={evaluation}
+              connected={connected}
+            />
+          )}
+          {view === 'reports' && <ReportsView connected={connected} />}
+          {view === 'settings' && (
+            <SettingsView
+              modelInfo={modelInfo}
+              stats={stats}
+              connected={connected}
+              captureStatus={captureStatus}
+              onCaptureStatusChange={setCaptureStatus}
+            />
+          )}
+        </main>
+      </div>
 
       <FullDetailsModal alert={modalAlert} onClose={() => setModalAlert(null)} />
     </div>

@@ -45,7 +45,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export async function login(username: string, password: string): Promise<void> {
+export interface LoginResult {
+  captureAutoStarted: boolean
+  captureMessage: string | null
+}
+
+export async function login(username: string, password: string): Promise<LoginResult> {
   const res = await fetch(`${BASE}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -56,6 +61,7 @@ export async function login(username: string, password: string): Promise<void> {
   }
   const body = await res.json()
   setToken(body.access_token)
+  return { captureAutoStarted: body.capture_auto_started, captureMessage: body.capture_message }
 }
 
 export function listAlerts(limit = 200): Promise<Alert[]> {
@@ -97,4 +103,28 @@ export function getStats(): Promise<StatsOut> {
 
 export function getCurrentUser(): Promise<{ username: string }> {
   return request('/auth/me')
+}
+
+export interface CaptureStatus {
+  running: boolean
+  interface: string | null
+  started_at: string | null
+  last_error: string | null
+  capability_binary_present: boolean
+}
+
+export function getCaptureStatus(): Promise<CaptureStatus> {
+  return request('/capture/status')
+}
+
+export function startCapture(iface?: string): Promise<{ success: boolean; message: string }> {
+  return request('/capture/start', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ interface: iface ?? null }),
+  })
+}
+
+export function stopCapture(): Promise<{ success: boolean; message: string }> {
+  return request('/capture/stop', { method: 'POST' })
 }

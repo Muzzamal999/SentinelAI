@@ -74,6 +74,25 @@ class LoginResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     expires_in: int
+    capture_auto_started: bool = False
+    capture_message: str | None = None
+
+
+class CaptureStatusOut(BaseModel):
+    running: bool
+    interface: str | None
+    started_at: datetime | None
+    last_error: str | None
+    capability_binary_present: bool
+
+
+class CaptureStartRequest(BaseModel):
+    interface: str | None = None
+
+
+class CaptureActionOut(BaseModel):
+    success: bool
+    message: str
 
 
 class CurrentUserOut(BaseModel):

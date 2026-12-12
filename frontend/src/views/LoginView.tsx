@@ -1,9 +1,9 @@
 import { AlertTriangle, Loader2, Lock, ShieldHalf } from 'lucide-react'
 import { useState } from 'react'
-import { login } from '../api'
+import { login, type LoginResult } from '../api'
 
 interface Props {
-  onSuccess: (username: string) => void
+  onSuccess: (username: string, capture: LoginResult) => void
 }
 
 export default function LoginView({ onSuccess }: Props) {
@@ -17,8 +17,8 @@ export default function LoginView({ onSuccess }: Props) {
     setLoading(true)
     setError(null)
     try {
-      await login(username, password)
-      onSuccess(username)
+      const result = await login(username, password)
+      onSuccess(username, result)
     } catch (err) {
       setError(String(err instanceof Error ? err.message : err))
     } finally {
